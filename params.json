@@ -1,0 +1,63 @@
+{
+  "_readme": "All model inputs live here. Edit a value, then run build.sh to regenerate results, figures and poster. 'ref' numbers match the poster reference list. Items marked ASSUMPTION are not published facts: replace them with survey results when you have them.",
+
+  "seed": 42,
+  "n_sims": 10000,
+
+  "upi": {
+    "monthly_value_lakh_cr": {"2026-09": 29.37, "2026-10": 31.53, "2026-11": 31.13},
+    "annualise_from_months": 3,
+    "ref": [2]
+  },
+  "p2m_share_of_upi_value": {"low": 0.28, "mode": 0.29, "high": 0.31, "ref": [3, 6], "note": "CareEdge: P2M = 29% of UPI value. Citi uses ~Rs 110 lakh crore annualised P2M."},
+
+  "ticket_distribution": {
+    "threshold": 2000,
+    "cap_from": 75000,
+    "cap_fee": 300,
+    "rate": 0.004,
+    "count_share_above_threshold": {"low": 0.035, "mode": 0.04, "high": 0.045, "ref": [4, 5]},
+    "value_share_above_threshold": {"low": 0.62, "mode": 0.67, "high": 0.71, "ref": [3, 4, 5], "note": "Jefferies ~67%, IIMB 66%, CareEdge 67.2%. Range widened because Aug-2026 data alone did not confirm it."}
+  },
+
+  "eligibility_of_above_threshold_value": {
+    "low": 0.65, "mode": 0.72, "high": 0.80, "ref": [6],
+    "note": "Derived: Goldman/Citi say ~45-50% of P2M value qualifies for the full 0.4%; 48% / 67% = 0.72 of the above-Rs-2,000 value. The rest is P2PM-exempt, Rs 5 flat categories, 0.02% capital-market payments, or credit-linked UPI."
+  },
+
+  "split_scenarios": {
+    "npci_framework": {"Issuer bank": 0.40, "Acquirer": 0.30, "UPI app": 0.20, "App's partner bank": 0.10, "ref": [1, 7]},
+    "citi_estimate": {"Banks": 0.60, "UPI apps": 0.25, "Aggregators": 0.15, "ref": [6]}
+  },
+
+  "app_volume_share_oct_2026": {"PhonePe": 0.451, "Google Pay": 0.319, "Paytm": 0.08, "Others": 0.15, "ref": [12], "note": "Share of UPI volume used as a proxy for share of eligible value (ASSUMPTION)."},
+
+  "gst": {
+    "rate_on_mdr": 0.18,
+    "avg_effective_rate_on_sales": {"low": 0.095, "mode": 0.1084, "high": 0.12, "ref": [8]},
+    "share_of_mdr_payers_with_itc": {"low": 0.50, "mode": 0.75, "high": 0.90, "ASSUMPTION": true, "note": "No public split. Composition dealers and unregistered merchants above Rs 1 lakh/month cannot claim ITC."}
+  },
+
+  "behaviour": {
+    "attrition_scenarios_pct_of_eligible_value": [0, 5, 10, 20, 30, 50],
+    "attrition_reference": "LocalCircles: only 17% of 32,796 merchants will bear 0.4%; CTI warns above-Rs-2,000 UPI could fall up to 50%. These bound the grid; they are not forecasts.",
+    "composition_of_attrition": {"cash": 0.40, "split_below_threshold": 0.30, "cards_or_other": 0.30, "ASSUMPTION": true},
+    "unreported_share_of_cash_sales": {"scenarios": [0.05, 0.15, 0.30], "low": 0.05, "mode": 0.15, "high": 0.30, "ASSUMPTION": true},
+    "survey_done": false
+  },
+
+  "subsidy": {"fy27_incentive_cr": 2000, "ref": [11], "note": "Incentive covers payments up to Rs 2,000, which stay at zero MDR, so it may not be 'saved'. Shown only as an optional upside line."},
+
+  "merchant_grid": {
+    "net_margins_pct": [1, 2, 3, 4, 5, 7, 10],
+    "high_ticket_share_pct": [20, 40, 60, 80, 100],
+    "benchmark_margin_pct": 4.3,
+    "benchmark_label": "DMart FY26 PAT margin",
+    "ref": [10]
+  },
+
+  "analyst_pool_cr": {
+    "Goldman Sachs": 20600, "Citi (net)": [16000, 17000], "JPMorgan (max)": 17000, "Bernstein (FY28)": 22000,
+    "range_low": 15000, "range_high": 22000, "ref": [6, 7]
+  }
+}
